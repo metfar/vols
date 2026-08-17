@@ -1,0 +1,42 @@
+#!/bin/bash
+#  
+#  Copyright 2026- William Martinez Bas <metfar@gmail.com>
+#  
+#  This program is free software; you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation; either version 2 of the License, or
+#  (at your option) any later version.
+#  
+#  This program is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU General Public License for more details.
+#  
+#  You should have received a copy of the GNU General Public License
+#  along with this program; if not, write to the Free Software
+#  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+#  MA 02110-1301, USA.
+#  
+#  
+#
+# Print a compact, notification-friendly representation of the current
+# default sink state, for example:
+#
+#   Audio 65%
+#   Audio Muted
+#
+# This helper intentionally reads the state with wpctl. The volume token
+# returned by wpctl is converted from decimal notation (for example 0.65)
+# to an integer percentage without invoking an external parser.
+
+read -r _ volume state <<< "$(wpctl get-volume @DEFAULT_AUDIO_SINK@)";
+#volume="${volume:0:1}${volume:2:2}%";
+volume="${volume/./}";
+volume="$((10#$volume))%";
+
+echo -en "Audio ";
+if [[ "$state" == "[MUTED]" ]]; then
+    echo "Muted";
+else
+    echo "$volume";
+fi;

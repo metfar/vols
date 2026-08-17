@@ -1,0 +1,34 @@
+#!/bin/bash
+#  
+#  Copyright 2026- William Martinez Bas <metfar@gmail.com>
+#  
+#  This program is free software; you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation; either version 2 of the License, or
+#  (at your option) any later version.
+#  
+#  This program is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU General Public License for more details.
+#  
+#  You should have received a copy of the GNU General Public License
+#  along with this program; if not, write to the Free Software
+#  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+#  MA 02110-1301, USA.
+#  
+#  
+#
+# Set the default audio sink to an explicit percentage.
+#
+# With no argument, the historical/default value is 50. wpctl is attempted
+# first and pactl is used as a fallback if the wpctl command fails.
+
+if [ "q$1" == "q" ]; then 
+    v="50"; 
+else 
+    v="$1"; 
+fi ;
+wpctl set-volume @DEFAULT_AUDIO_SINK@ ${v}% || pactl set-sink-volume @DEFAULT_SINK@ ${v}% ;
+#notify-send --urgency=low -i terminal `wpctl get-volume @DEFAULT_AUDIO_SINK@|rev|cut -f1 -d\ |rev`;
+$HOME/bin/volnotify ;

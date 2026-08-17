@@ -1,0 +1,30 @@
+#!/bin/bash
+#  
+#  Copyright 2026- William Martinez Bas <metfar@gmail.com>
+#  
+#  This program is free software; you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation; either version 2 of the License, or
+#  (at your option) any later version.
+#  
+#  This program is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU General Public License for more details.
+#  
+#  You should have received a copy of the GNU General Public License
+#  along with this program; if not, write to the Free Software
+#  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
+#  MA 02110-1301, USA.
+#  
+#  
+#
+# Increase the default audio sink volume by 5 percentage points.
+#
+# wpctl is attempted first. If that command fails, pactl is used as a
+# fallback. After changing the volume, volnotify refreshes the desktop
+# notification in place.
+
+wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ || pactl set-sink-volume @DEFAULT_SINK@ +5%
+#notify-send --urgency=low -i terminal `wpctl get-volume @DEFAULT_AUDIO_SINK@|rev|cut -f1 -d\ |rev`
+$HOME/bin/volnotify ;
